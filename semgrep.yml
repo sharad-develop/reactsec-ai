@@ -1,0 +1,39 @@
+rules:
+  - id: tool-or-builtin-reassigned
+    languages: [python]
+    severity: ERROR
+    message: tool and builtin names must not be reassigned
+    patterns:
+      - pattern-either:
+          - pattern: $NAME = $VALUE
+          - pattern: |
+              for $NAME in $ITEMS:
+                  ...
+          - pattern: "[... for $NAME in $ITEMS]"
+          - pattern: "{... for $NAME in $ITEMS}"
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: ^(read_file|create_bar_chart|bash|sum|len|round|int|float|max|min|list|sorted|print)$
+
+  - id: bash-command-not-literal
+    languages: [python]
+    severity: ERROR
+    message: bash only accepts a command written out as a string, not one built from data
+    patterns:
+      - pattern-either:
+          - pattern: bash($CMD)
+          - pattern: bash(command=$CMD)
+      - pattern-not: bash("...")
+      - pattern-not: bash(command="...")
+
+  - id: bash-dangerous-command
+    languages: [python]
+    severity: ERROR
+    message: bash command uses a blocked program (delete, network or privilege)
+    patterns:
+      - pattern-either:
+          - pattern: bash("$CMD")
+          - pattern: bash(command="$CMD")
+      - metavariable-regex:
+          metavariable: $CMD
+          regex: (?s).*\b(rm|sudo|su|curl|wget|nc|ssh|scp|chmod|chown|dd|mkfs|kill)\b
