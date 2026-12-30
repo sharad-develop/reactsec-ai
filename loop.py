@@ -1,9 +1,4 @@
-"""A simple ReAct loop where the LLM writes code that calls registered tools.
-
-    pip install semgrep
-    export OPENAI_API_KEY=...
-    python3 loop.py
-"""
+"""A simple secure ReAct loop """
 
 import ast
 import inspect
