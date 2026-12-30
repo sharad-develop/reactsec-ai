@@ -56,7 +56,7 @@ Rules:
 - Show results with print(); nothing else is returned.
 - Allowed: variables, for, if, comprehensions, + - * /, f-strings, sum, len, round, int, float, max, min,
   list, sorted, print, and the methods .get .items .keys .values .append .strip .split .splitlines
-- Not allowed: import, def, class, lambda, while, try, slicing, or reusing a function name as a variable.
+- Not allowed: import, def, class, lambda, while, try, or reusing a function name as a variable.
 - Variables do not carry over to the next run.
 
 Example, print the first column of each line of a file:
