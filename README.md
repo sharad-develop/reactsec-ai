@@ -4,7 +4,7 @@ A minimal implementation of the secure ReAct loop for running LLM-generated code
 
 > **reason → secure → act (secure run) → observe**
 
-The model writes Python that calls tools. Before the code runs, it is checked. While it runs, every tool call is checked again by a broker that asks a policy engine. The model proposes; the security steps decide.
+The model writes code that calls tools. Before the code runs, it is checked. While it runs, every tool call is checked again by a broker that asks a policy engine. 
 
 ```mermaid
 flowchart LR
@@ -87,7 +87,6 @@ The `sales-agent` scope excludes `bash`, so not even an admin can reach it throu
 
 ## Limits
 
-This is a teaching example, not a production sandbox.
 
 - **The child process is not OS-level isolation.** It shares the host's kernel, files and network. In production, run it in a microVM such as Firecracker, or in gVisor. The broker and the message protocol stay the same.
 - **`StubOPA` is an in-process stand-in for OPA.** It answers the same two queries, `sales/authz/allowed_tools` and `sales/authz/decision`. Replace it with a client for a real OPA server.
